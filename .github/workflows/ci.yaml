@@ -1,0 +1,52 @@
+name: CI
+# A pull request runs the tests. A push to main runs them and then publishes the version in package.json to npm, if it is new.
+#
+# npm's trusted publishing is tied to this file name: the package's Settings > Trusted Publisher on npmjs.com names this repository
+# and this file (ci.yaml), with no environment. There is no npm token. Trusted publishing cannot create a package, so the first
+# version is published by hand.
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.event_name == 'pull_request' && format('ci-pr-{0}', github.event.pull_request.number) || format('ci-{0}', github.ref) }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: 24
+      - run: npm test
+  publish:
+    needs: test
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write # npm's trusted publishing signs in with this
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.1.0
+        with:
+          # npm 11.5 or newer is needed for trusted publishing
+          node-version: 24
+          registry-url: 'https://registry.npmjs.org'
+          package-manager-cache: false
+      - name: Publish a version that is new
+        run: |
+          name=$(node -p "require('./package.json').name")
+          version=$(node -p "require('./package.json').version")
+          if npm view "$name@$version" version >/dev/null 2>&1; then
+            echo "$name@$version is already published: nothing to do"
+            exit 0
+          fi
+          npm publish --access public

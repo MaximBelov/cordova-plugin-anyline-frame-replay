@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plugin xmlns="http://apache.org/cordova/ns/plugins/1.0" id="cordova-plugin-anyline-frame-replay" version="0.1.0">
+  <name>AnylineFrameReplay</name>
+  <description>Feeds the Anyline scanner of io-anyline-cordova from images instead of the camera, through the SDK's own Frame Replay, so a scan can be tested without a camera or a real code</description>
+  <license>Apache-2.0</license>
+
+  <engines>
+    <engine name="cordova-ios" version=">=8.0.0" />
+    <engine name="cordova-android" version=">=14.0.0" />
+  </engines>
+
+  <!-- The Anyline SDK comes from io-anyline-cordova: this plugin only calls the SDK's static Frame Replay entry points, which every scan
+       view the main plugin creates afterwards picks up. No version is named, so the app's own pin of io-anyline-cordova is the one used. -->
+  <dependency id="io-anyline-cordova" />
+
+  <js-module src="www/AnylineFrameReplay.js" name="AnylineFrameReplay">
+    <clobbers target="cordova.plugins.anylineFrameReplay" />
+  </js-module>
+
+  <platform name="android">
+    <config-file target="res/xml/config.xml" parent="/*">
+      <feature name="AnylineFrameReplay">
+        <param name="android-package" value="io.github.maximbelov.anylineframereplay.AnylineFrameReplay" />
+      </feature>
+    </config-file>
+    <!-- Compiled into the app module, where io-anyline-cordova's build.gradle has already put the Anyline AAR on the classpath. -->
+    <source-file src="src/android/io/github/maximbelov/anylineframereplay/AnylineFrameReplay.java" target-dir="src/io/github/maximbelov/anylineframereplay" />
+  </platform>
+
+  <!-- A Swift package (cordova-ios 8): Package.swift at the root takes the Anyline SDK from the same package io-anyline-cordova uses,
+       so SPM resolves the two to one copy of the SDK. -->
+  <platform name="ios" package="swift">
+    <config-file target="config.xml" parent="/*">
+      <feature name="AnylineFrameReplay">
+        <param name="ios-package" value="AnylineFrameReplay" />
+      </feature>
+    </config-file>
+    <header-file src="src/ios/AnylineFrameReplay.h" />
+    <source-file src="src/ios/AnylineFrameReplay.m" />
+  </platform>
+</plugin>

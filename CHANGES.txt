@@ -1,0 +1,5 @@
+# Changes
+
+## 0.1.0
+
+- `set(config)` and `clear()`: Frame Replay for the scanner of io-anyline-cordova on Android and iOS.
