@@ -15,10 +15,12 @@ up. Nothing changes until `set()` is called.
 
 ## Requirements
 
-- `io-anyline-cordova` 56.x, which brings the SDK. This plugin declares it as a dependency without a version, so the app's own pin is
+- `io-anyline-cordova` 56.x or 57.x, which brings the SDK. This plugin declares it as a dependency without a version, so the app's own pin is
   the one used.
 - cordova-ios 8 (the plugin is a Swift package and takes the SDK from the same SPM package as io-anyline-cordova) and cordova-android 14
   or newer.
+- iOS 15 or newer, and Android 11 or newer. On Android 10 the SDK's replay camera crashes the app when a scan starts, so there `set()`
+  is refused with an error instead.
 
 ## Install
 
@@ -57,7 +59,7 @@ await cordova.plugins.anylineFrameReplay.set({
 // then start a scan with io-anyline-cordova as usual: it reads the image
 ```
 
-An invalid config is refused with the SDK's message.
+An invalid config is refused with the SDK's message, and any config on Android 10 or older with `Frame Replay needs Android 11 or newer`.
 
 ### `clear(onSuccess?, onFailure?)`
 

@@ -1,5 +1,11 @@
 # Changes
 
+## 0.2.0
+
+- Works with io-anyline-cordova 57.x as well as 56.x.
+- iOS 15 is the lowest version, as in Anyline 57.
+- Android: `set()` is refused on Android 10 and older, where the SDK's replay camera crashed the app when a scan started.
+
 ## 0.1.0
 
 - `set(config)` and `clear()`: Frame Replay for the scanner of io-anyline-cordova on Android and iOS.

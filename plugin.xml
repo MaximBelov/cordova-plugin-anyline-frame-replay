@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<plugin xmlns="http://apache.org/cordova/ns/plugins/1.0" id="cordova-plugin-anyline-frame-replay" version="0.1.0">
+<plugin xmlns="http://apache.org/cordova/ns/plugins/1.0" id="cordova-plugin-anyline-frame-replay" version="0.2.0">
   <name>AnylineFrameReplay</name>
   <description>Feeds the Anyline scanner of io-anyline-cordova from images instead of the camera, through the SDK's own Frame Replay, so a scan can be tested without a camera or a real code</description>
   <license>Apache-2.0</license>
