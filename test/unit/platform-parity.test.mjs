@@ -1,14 +1,15 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 
 const read = (path) => readFileSync(new URL(`../../${path}`, import.meta.url), 'utf8');
 
 const actions = ['set', 'clear'];
+const androidDir = 'src/android/io/github/maximbelov/anylineframereplay';
 
 test('every JavaScript action has a native method on both platforms', () => {
   const js = read('www/AnylineFrameReplay.js');
-  const java = read('src/android/io/github/maximbelov/anylineframereplay/AnylineFrameReplay.java');
+  const java = read(`${androidDir}/AnylineFrameReplay.java`);
   const objc = read('src/ios/AnylineFrameReplay.m');
   for (const action of actions) {
     assert.match(js, new RegExp(`call\\('${action}'`), `JavaScript calls ${action}`);
@@ -24,6 +25,13 @@ test('plugin.xml, package.json and the Java class agree on names and version', (
   assert.equal(pkg.cordova.id, pkg.name);
   assert.match(xml, /io\.github\.maximbelov\.anylineframereplay\.AnylineFrameReplay/);
   assert.match(xml, /<param name="ios-package" value="AnylineFrameReplay" \/>/);
+});
+
+test('plugin.xml installs every Java file', () => {
+  const xml = read('plugin.xml');
+  for (const file of readdirSync(new URL(`../../${androidDir}`, import.meta.url))) {
+    assert.ok(xml.includes(`<source-file src="${androidDir}/${file}"`), `plugin.xml installs ${file}`);
+  }
 });
 
 test('the Swift package takes the Anyline SDK from the package io-anyline-cordova uses', () => {

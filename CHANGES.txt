@@ -1,5 +1,10 @@
 # Changes
 
+## 0.3.0
+
+- Android: Frame Replay works on Android 10. The SDK's replay camera crashes the app there, so on Android 10 and older the plugin uses a
+  camera of its own, which leaves out transitions and `flashVisibility`.
+
 ## 0.2.0
 
 - Works with io-anyline-cordova 57.x as well as 56.x.

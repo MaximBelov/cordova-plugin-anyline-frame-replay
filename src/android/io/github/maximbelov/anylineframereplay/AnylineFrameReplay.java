@@ -40,15 +40,14 @@ public class AnylineFrameReplay extends CordovaPlugin {
             callbackContext.error("Invalid frame replay config");
             return;
         }
-        // The SDK's replay camera writes to a buffer whose format older versions of Android do not let it read, which ends the app.
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) {
-            callbackContext.error("Frame Replay needs Android 11 or newer");
-            return;
-        }
         try {
             FrameReplayCutoutSlideshowConfig config =
                     FrameReplayCutoutSlideshowConfigExtensionKt.getFrameReplayCutoutSlideshowConfigFromJsonObject(configJson);
-            CustomCameraInterfaceProvider.Factory.setFrameReplayCutoutSlideshowCustomCameraInstance(config);
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) {
+                CustomCameraInterfaceProvider.Factory.setInstance((context, lifecycle) -> new CanvasReplayCamera(context, config));
+            } else {
+                CustomCameraInterfaceProvider.Factory.setFrameReplayCutoutSlideshowCustomCameraInstance(config);
+            }
             callbackContext.success();
         } catch (Exception e) {
             callbackContext.error(e.getMessage() != null ? e.getMessage() : e.toString());

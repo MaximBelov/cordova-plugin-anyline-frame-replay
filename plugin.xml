@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<plugin xmlns="http://apache.org/cordova/ns/plugins/1.0" id="cordova-plugin-anyline-frame-replay" version="0.2.0">
+<plugin xmlns="http://apache.org/cordova/ns/plugins/1.0" id="cordova-plugin-anyline-frame-replay" version="0.3.0">
   <name>AnylineFrameReplay</name>
   <description>Feeds the Anyline scanner of io-anyline-cordova from images instead of the camera, through the SDK's own Frame Replay, so a scan can be tested without a camera or a real code</description>
   <license>Apache-2.0</license>
@@ -25,6 +25,7 @@
     </config-file>
     <!-- Compiled into the app module, where io-anyline-cordova's build.gradle has already put the Anyline AAR on the classpath. -->
     <source-file src="src/android/io/github/maximbelov/anylineframereplay/AnylineFrameReplay.java" target-dir="src/io/github/maximbelov/anylineframereplay" />
+    <source-file src="src/android/io/github/maximbelov/anylineframereplay/CanvasReplayCamera.java" target-dir="src/io/github/maximbelov/anylineframereplay" />
   </platform>
 
   <!-- A Swift package (cordova-ios 8): Package.swift at the root takes the Anyline SDK from the same package io-anyline-cordova uses,

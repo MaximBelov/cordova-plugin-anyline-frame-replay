@@ -5,8 +5,8 @@ a scan can be tested without a camera or a real barcode, tag or document: on a s
 desk.
 
 It uses the Anyline SDK's own test feature, **Frame Replay**, which io-anyline-cordova does not expose. The plugin is an add-on: it
-calls the SDK's static Frame Replay entry points and nothing else, and every scan view io-anyline-cordova creates afterwards picks them
-up. Nothing changes until `set()` is called.
+calls the SDK's static Frame Replay entry points, and every scan view io-anyline-cordova creates afterwards picks them up. Nothing
+changes until `set()` is called.
 
 | Platform | SDK call                                                                        |
 | -------- | ------------------------------------------------------------------------------- |
@@ -19,8 +19,12 @@ up. Nothing changes until `set()` is called.
   the one used.
 - cordova-ios 8 (the plugin is a Swift package and takes the SDK from the same SPM package as io-anyline-cordova) and cordova-android 14
   or newer.
-- iOS 15 or newer, and Android 11 or newer. On Android 10 the SDK's replay camera crashes the app when a scan starts, so there `set()`
-  is refused with an error instead.
+- iOS 15 or newer.
+
+### Android 10 and older
+
+The SDK's replay camera crashes the app there when a scan starts, so the plugin feeds the scanner from a camera of its own. It shows the
+same images in the same cutouts for the same `durationMs`, but without the transitions, and it ignores `flashVisibility`.
 
 ## Install
 
@@ -59,7 +63,7 @@ await cordova.plugins.anylineFrameReplay.set({
 // then start a scan with io-anyline-cordova as usual: it reads the image
 ```
 
-An invalid config is refused with the SDK's message, and any config on Android 10 or older with `Frame Replay needs Android 11 or newer`.
+An invalid config is refused with the SDK's message.
 
 ### `clear(onSuccess?, onFailure?)`
 
