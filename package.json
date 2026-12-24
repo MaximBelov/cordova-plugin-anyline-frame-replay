@@ -1,6 +1,6 @@
 {
   "name": "cordova-plugin-anyline-frame-replay",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Feeds the Anyline scanner of io-anyline-cordova from images instead of the camera, through the SDK's own Frame Replay, so a scan can be tested without a camera or a real code",
   "license": "Apache-2.0",
   "cordova": {
