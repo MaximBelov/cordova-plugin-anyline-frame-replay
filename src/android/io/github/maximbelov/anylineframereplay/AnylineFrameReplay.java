@@ -1,5 +1,7 @@
 package io.github.maximbelov.anylineframereplay;
 
+import android.os.Build;
+
 import org.apache.cordova.CallbackContext;
 import org.apache.cordova.CordovaPlugin;
 import org.json.JSONArray;
@@ -36,6 +38,11 @@ public class AnylineFrameReplay extends CordovaPlugin {
     private void set(JSONObject configJson, CallbackContext callbackContext) {
         if (configJson == null) {
             callbackContext.error("Invalid frame replay config");
+            return;
+        }
+        // The SDK's replay camera writes to a buffer whose format older versions of Android do not let it read, which ends the app.
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) {
+            callbackContext.error("Frame Replay needs Android 11 or newer");
             return;
         }
         try {

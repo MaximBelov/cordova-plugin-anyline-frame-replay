@@ -1,17 +1,17 @@
 // swift-tools-version:5.5
 import PackageDescription
 
-// The same Anyline package and the same lower bound as io-anyline-cordova, so SPM resolves both plugins to one SDK. Frame Replay is
-// part of every 56.x release.
+// The same Anyline package as io-anyline-cordova, whose own requirement picks the version: SPM resolves both plugins to one SDK. The
+// range covers the major versions Frame Replay was tried with. Anyline 57 needs iOS 15.
 let package = Package(
     name: "cordova-plugin-anyline-frame-replay",
-    platforms: [.iOS(.v13)],
+    platforms: [.iOS(.v15)],
     products: [
         .library(name: "cordova-plugin-anyline-frame-replay", targets: ["AnylineFrameReplay"])
     ],
     dependencies: [
         .package(url: "https://github.com/apache/cordova-ios.git", from: "8.0.0"),
-        .package(url: "https://github.com/Anyline/anyline-ocr-spm-module.git", from: "56.0.0"),
+        .package(url: "https://github.com/Anyline/anyline-ocr-spm-module.git", "56.0.0"..<"58.0.0"),
     ],
     targets: [
         .target(
